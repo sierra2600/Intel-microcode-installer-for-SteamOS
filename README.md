@@ -2,7 +2,7 @@
 Self-contained systemd service for SteamOS A/B updates to inject Intel microcode and Intel kernel flags into GRUB custom.cfg
 
 
-I find it hard to just mash all the things into one description and I like to see a breakdown of what each command does, so...
+I find it hard to just mash all the things into one description and I like to see a breakdown of what each command does (it also helps someone to undo/uninstall this service and the 3 or 4 total files)
 # How it works
 
 We are going to make a backup of the current grub.cfg! No excuses!
