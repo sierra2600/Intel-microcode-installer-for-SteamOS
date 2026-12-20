@@ -6,9 +6,11 @@ I find it hard to just mash all the things into one description and I like to se
 # How it works
 
 We are going to make a backup of the current grub.cfg! No excuses!
+
 `sudo cp /efi/EFI/steamos/grub.cfg /efi/EFI/steamos/grub.cfg.bak`
 
 Then make the .service file that "magically" gets copied over to the new partition
+
 `sudo tee /etc/systemd/system/steamos-intel-ucode.service > /dev/null << 'EOF'`
 
 `[Unit]`
