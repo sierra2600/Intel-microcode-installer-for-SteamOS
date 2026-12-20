@@ -18,26 +18,28 @@ ExecStart=/bin/bash -c 'if [ ! -s /efi/EFI/steamos/custom.cfg ] || [ /efi/EFI/st
 WantedBy=multi-user.target
 EOF
 
-echo -e "\n\nReload ammo"
+echo -e "\n\nReload systemd Services"
 sudo systemctl daemon-reload
 
 echo -e "\n\nEnable the service"
 sudo systemctl enable --now steamos-intel-ucode.service
 
-echo -e "\n\nDo not eat that dirt (touch grub.cfg)"
-sudo touch /efi/EFI/steamos/grub.cfg
+echo -e "\n\nIs the service enabled?"
+sudo systemctl is-enabled steamos-intel-ucode.service
 
 echo -e "\n\nDoes the service file exist?"
 sudo ls /etc/systemd/system/steamos-intel-ucode.service
 
-echo -e "\n\nIs the service enabled?"
-sudo systemctl is-enabled steamos-intel-ucode.service
+echo -e "\n\nTouch grub.cfg"
+sudo touch /efi/EFI/steamos/grub.cfg
 
 echo -e "\n\nDoes custom.cfg exist?"
 sudo ls /efi/EFI/steamos/custom.cfg
 
-echo -e "\n\nCheck for boogers"
+echo -e "\n\nDoes it say status=0 SUCESS?"
 sudo systemctl status steamos-intel-ucode.service
 
 echo -e "\n\nDoes intel-ucode.img exist?"
 sudo ls /esp/intel-ucode.img
+
+echo -e "If it all checks out, reboot at your convience"
